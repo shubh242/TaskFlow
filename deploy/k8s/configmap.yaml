@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: taskflow-config
+data:
+  KAFKA_BOOTSTRAP_SERVERS: "kafka-service:9092"
+  REDIS_URL: "redis://redis-service:6379"
+  KAFKA_TOPIC: "webhooks"
+  KAFKA_DLQ_TOPIC: "webhooks.dlq"
+  KAFKA_GROUP_ID: "taskflow-worker-group"
+  HTTP_TIMEOUT: "10.0"
+  MAX_ATTEMPTS: "5"
+  PROMETHEUS_PORT: "8001"
